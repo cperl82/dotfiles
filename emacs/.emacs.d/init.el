@@ -19,7 +19,6 @@
 (load "init-flash")
 (load "init-meow")
 (load "init-consult")
-(load "init-swiper-ivy-counsel")
 (load "init-kdl")
 (load "init-beancount")
 (load "init-lisp")

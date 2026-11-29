@@ -3,13 +3,42 @@
   :defer t
   :custom
   (org-adapt-indentation nil)
-  (org-startup-indented t)
-  (org-indent-indentation-per-level 1)
-  (org-startup-folded t)
-  (org-refile-use-outline-path 'file)
-  (org-outline-path-complete-in-steps nil)
-  (org-hide-block-startup t)
+  (org-capture-templates
+   `(("n" "Next Action" entry
+      (file "~/org/capture.org")
+      ,(string-join
+        '("* NEXT %?" ":PROPERTIES:" ":CAPTURED: %U" ":END:") "\n") :empty-lines 1)))
+  (org-ctrl-k-protect-subtree t)
+  (org-cycle-include-plain-lists 'integrate)
   (org-fold-catch-invisible-edits 'smart)
+  (org-hide-block-startup t)
+  (org-hide-leading-stars t)
+  (org-indent-indentation-per-level 1)
+  (org-link-abbrev-alist '(("gmail" . "https://mail.google.com/mail/u/0/#all/%s")))
+  (org-log-into-drawer t)
+  (org-outline-path-complete-in-steps nil)
+  (org-refile-targets '((org-agenda-files . (:maxlevel . 5))))
+  (org-refile-use-cache t)
+  (org-refile-use-outline-path 'file)
+  (org-startup-folded t)
+  (org-startup-indented t)
+  (org-tags-column -80)
+  ;; CR-someday cperl: These should really be a part of whatever theme you're
+  ;; loading, not just set unconditionally
+  (org-todo-keyword-faces
+   '(("DFER" . "#B06060")
+     ("WAIT" . "#8C5353")
+     ("DPND" . "#767676")
+     ("CNCL" . "#FFFFFF")
+     ("DONE" . "#FFFFFF")))
+  (org-todo-keywords
+   '((sequence "NEXT(n)"
+               "DFER(r)"
+               "WAIT(w)"
+               "DPND(x)"
+               "|"
+               "DONE(d!)"
+               "CNCL(c!)")))
   :bind
   (:map org-mode-map
    ("C-c a" . org-agenda)
@@ -21,24 +50,6 @@
     (setq-local visual-fill-column-width 100)
     (setq-local indent-tabs-mode nil)
     (add-hook 'before-save-hook #'delete-trailing-whitespace nil t))
-  (setq org-todo-keywords
-        '((sequence "NEXT(n)" "DFER(r)" "WAIT(w)" "DPND(x)" "|"
-                    "DONE(d!)" "CNCL(c!)")))
-  ;; CR-someday cperl: These should really be a part of whatever theme you're
-  ;; loading, not just set unconditionally
-  (setq org-todo-keyword-faces
-        '(("DFER" . "#B06060")
-          ("WAIT" . "#8C5353")
-          ("DPND" . "#767676")
-          ("CNCL" . "#FFFFFF")
-          ("DONE" . "#FFFFFF")))
-  (setq org-capture-templates
-        `(("n" "Next Action" entry (file "~/org/capture.org")
-           ,(string-join '("* NEXT %?" ":PROPERTIES:" ":CAPTURED: %U" ":END:") "\n")
-           :empty-lines 1)))
-  (setq org-link-abbrev-alist
-        '(("gmail" . "https://mail.google.com/mail/u/0/#all/%s")))
-  (setq org-refile-targets '((org-agenda-files . (:maxlevel . 5))))
   ;; CR-someday cperl: Consider setting this via .dir-locals.el as
   ;; sometimes you'll fire up an instance of emacs futzing with an org
   ;; file and it has nothing to do with your personal org files.
@@ -149,13 +160,6 @@
               (org-super-agenda-groups
                '((:auto-outline-path t)))))))
   (add-hook 'org-agenda-finalize-hook #'cp/org-agenda-delete-empty-blocks)
-  (setq org-tags-column -80)
-  (setq org-log-into-drawer t)
-  (setq org-refile-use-cache t)
-  (setq org-catch-invisible-edits 'error)
-  (setq org-ctrl-k-protect-subtree t)
-  (setq org-cycle-include-plain-lists 'integrate)
-  (setq org-hide-leading-stars t)
   ;; CR cperl: Perhaps update this so it only does this if it
   ;; detects that `~/org' points at Dropbox
   (setq auto-revert-notify-exclude-dir-regexp

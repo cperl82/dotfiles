@@ -83,9 +83,7 @@
      '("9" . meow-digit-argument)
      '("0" . meow-digit-argument)
      '("/" . meow-keypad-describe-key)
-     '("?" . meow-cheatsheet)
-     '("f g" . cp/counsel-rg)
-     '("f f" . cp/counsel-rg-files))
+     '("?" . meow-cheatsheet))
     (meow-normal-define-key
      '("0" . meow-expand-0)
      '("9" . meow-expand-9)
