@@ -2081,6 +2081,17 @@ Either way, I sort of yolo converted the regexes to Rx notation, so I probably b
     header)
 #+end_src
 
+** Denote
+#+begin_src emacs-lisp :tangle init.el :padline no
+  (load "init-denote")
+#+end_src
+
+#+begin_src emacs-lisp :tangle init-lisp/init-denote.el
+  (use-package denote
+    :straight t
+    :defer t)
+#+end_src
+
 ** Projectile
 #+begin_src emacs-lisp :tangle init.el :padline no
   (load "init-projectile")
