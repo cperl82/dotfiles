@@ -44,10 +44,10 @@ respectively."
   (sp-with-modes '(emacs-lisp-mode lisp-interaction-mode)
     (sp-local-pair "'" nil :actions nil)
     (sp-local-pair "`" "'" :when '(sp-in-string-p sp-in-comment-p)))
-  ;; `sp-local-pair' checks to see if x-mode-map exists and then
-  ;; bindes the :wrap binding in that map if it does. Since we defer
+  ;; `sp-local-pair' checks to see if whatever-mode-map exists and then
+  ;; binds the :wrap binding in that map if it does. Since we defer
   ;; loading of org via use-package, we have to wait until it's loaded
-  ;; to execute these local pairs
+  ;; to execute these local pairs, otherwise they'll do nothing.
   (with-eval-after-load 'org
     (sp-with-modes '(org-mode)
       (sp-local-pair "*" "*" :wrap "C-c s *")
