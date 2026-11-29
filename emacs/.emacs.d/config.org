@@ -1112,9 +1112,7 @@ I'm starting to play around with this in [[id:ff173306-b2d8-4a86-987c-6269216b97
        '("9" . meow-digit-argument)
        '("0" . meow-digit-argument)
        '("/" . meow-keypad-describe-key)
-       '("?" . meow-cheatsheet)
-       '("f g" . cp/counsel-rg)
-       '("f f" . cp/counsel-rg-files))
+       '("?" . meow-cheatsheet))
       (meow-normal-define-key
        '("0" . meow-expand-0)
        '("9" . meow-expand-9)
@@ -1251,34 +1249,38 @@ I'm starting to play around with this in [[id:ff173306-b2d8-4a86-987c-6269216b97
 #+end_src
 
 #+begin_src emacs-lisp :tangle init-lisp/init-consult.el
+  (use-package vertico
+    :straight t
+    :demand t
+    :config
+    (vertico-mode))
+
+  (use-package orderless
+    :straight t
+    :demand t
+    :custom
+    (completion-styles '(orderless basic))
+    (completion-category-overrides '((file (styles partial-completion)))))
+
   (use-package consult
     :straight t
     :defer t
     :bind
-    (:map isearch-mode-map
+    (("C-c f g" . consult-ripgrep)
+     ("C-c f f" . consult-find)
+     :map isearch-mode-map
      ("C-l" . consult-line)))
-
-  (use-package vertico
-    :straight t
-    :defer t)
 
   (use-package embark
     :straight t
     :defer t)
-
-  (use-package orderless
-    :straight t
-    :defer t
-    :custom
-    (completion-styles '(orderless basic))
-    (completion-category-overrides '((file (styles partial-completion)))))
 
   (use-package marginalia
     :straight t
     :defer t)
 #+end_src
 
-** Ivy, Counsel, Swiper, Ivy-rich
+** COMMENT Ivy, Counsel, Swiper, Ivy-rich
 #+begin_src emacs-lisp :tangle init.el :padline no
   (load "init-swiper-ivy-counsel")
 #+end_src
