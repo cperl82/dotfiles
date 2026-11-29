@@ -6,6 +6,7 @@
  ("consult" . "5849e82baeaff378b5e2d88c5d81cf7d314d43aa")
  ("counsel-projectile" . "40d1e1d4bb70acb00fddd6f4df9778bf2c52734b")
  ("dash.el" . "fb443e7a6e660ba849cafcd01021d9aac3ac6764")
+ ("denote" . "8f2dded4fcc680052c1925f20d883e4029eced0d")
  ("diminish.el" . "6ec6ebc391371418efc6c98d70b013f34af5a2ee")
  ("doom-modeline" . "0b660ed93a185c3edaf8d11c550b15cfeb348a69")
  ("ef-themes" . "affc4c2478a14c7a522c89d263b474525c7fff1a")
