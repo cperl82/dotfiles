@@ -142,8 +142,8 @@ pending_updates_uv () {
 
     local sort=3
     local cooldown=7
-    local updates
-    local tool_updates
+    local updates=0
+    local tool_updates=0
     local awk
 
     # This one is a little confusing, so leaving an explainer here.
@@ -169,18 +169,17 @@ pending_updates_uv () {
 	$2 ~ /^[0-9.]+$/ && $3 ~ /^[0-9.]+$/ { count++ };
 	END   { print count };
 	EOF
-    updates=$(
-        while read -r tool; do
-            tool_updates=$(
-                uvx --color never --exclude-newer "${cooldown} days"    \
-                    pip                                                 \
-                    --python "$(uv tool dir)/${tool}/bin/python"        \
-                    list                                                \
-                    --outdated                                          \
-                    --uploaded-prior-to "P${cooldown}D"                 \
-                    | awk "${awk}")
-            updates=$((updates + tool_updates))
-        done < <(uv tool list | grep -Eo '^[^-][^ ]+'))
+    while read -r tool; do
+        tool_updates=$(
+            uvx --color never --exclude-newer "${cooldown} days"    \
+                pip                                                 \
+                --python "$(uv tool dir)/${tool}/bin/python"        \
+                list                                                \
+                --outdated                                          \
+                --uploaded-prior-to "P${cooldown}D"                 \
+                | awk "${awk}")
+        updates=$((updates + tool_updates))
+    done < <(uv tool list | grep -Eo '^[^-][^ ]+')
     echo "${sort} ${updates}"
 }
 
