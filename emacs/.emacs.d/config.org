@@ -112,11 +112,13 @@ But, having the list of files generated is kind of nice.
 - .dotfiles/emacs/.emacs.d/early-init.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-beancount.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-consult.el
+- .dotfiles/emacs/.emacs.d/init-lisp/init-denote.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-dired.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-doom-modeline.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-emacs.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-escreen.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-expand-region.el
+- .dotfiles/emacs/.emacs.d/init-lisp/init-flash.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-helpful.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-hippie-exp.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-ibuffer.el
@@ -140,6 +142,7 @@ But, having the list of files generated is kind of nice.
 - .dotfiles/emacs/.emacs.d/init-lisp/init-theme.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-uniquify.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-utils.el
+- .dotfiles/emacs/.emacs.d/init-lisp/init-vundo.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-which-key.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-windsize.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-xcscope.el

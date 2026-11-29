@@ -152,15 +152,3 @@
   (cp/meow-setup)
 
   (meow-global-mode 1))
-
-(use-package vundo
-  :straight t
-  :defer t
-  :custom
-  (vundo-glyph-alist vundo-unicode-symbols))
-
-(use-package flash
-  :straight (:host github :repo "Prgebish/flash" :ref "42fbc58")
-  :defer t
-  :bind
-  ("C-c w" . flash-jump))

@@ -29,3 +29,10 @@
 (use-package wgrep
   :straight t
   :defer t)
+
+(use-package kkp
+  :straight t
+  :defer t
+  :custom
+  (kkp-restore-legacy-keys-around-subprocesses t)
+  :hook (tty-setup . global-kkp-mode))
