@@ -1759,7 +1759,6 @@ Either way, I sort of yolo converted the regexes to Rx notation, so I probably b
     (setq org-tags-column -80)
     (setq org-log-into-drawer t)
     (setq org-refile-use-cache t)
-    (setq org-catch-invisible-edits 'error)
     (setq org-ctrl-k-protect-subtree t)
     (setq org-cycle-include-plain-lists 'integrate)
     (setq org-hide-leading-stars t)
