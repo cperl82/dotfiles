@@ -3,8 +3,7 @@
   :demand t
   :preface
   (defun cp/smartparens-mode-setup ()
-    (smartparens-strict-mode)
-    (sp-use-smartparens-bindings))
+    (smartparens-strict-mode))
   :config
   ;; Taken from https://ebzzry.com/en/emacs-pairs/
   (defmacro cp/sp-defpairs (pairs)
