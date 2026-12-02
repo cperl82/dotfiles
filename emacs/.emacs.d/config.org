@@ -926,8 +926,7 @@ I'm starting to play around with this in [[id:ff173306-b2d8-4a86-987c-6269216b97
     :demand t
     :preface
     (defun cp/smartparens-mode-setup ()
-      (smartparens-strict-mode)
-      (sp-use-smartparens-bindings))
+      (smartparens-strict-mode))
     :config
     ;; Taken from https://ebzzry.com/en/emacs-pairs/
     (defmacro cp/sp-defpairs (pairs)
