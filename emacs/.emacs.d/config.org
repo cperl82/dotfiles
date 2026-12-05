@@ -146,6 +146,7 @@ But, having the list of files generated is kind of nice.
 - .dotfiles/emacs/.emacs.d/init-lisp/init-windsize.el
 - .dotfiles/emacs/.emacs.d/init-lisp/init-xcscope.el
 - .dotfiles/emacs/.emacs.d/init.el
+- .dotfiles/emacs/.emacs.d/lisp/beancount-indent.el
 
 * Blocks
 :PROPERTIES:

@@ -1,4 +1,11 @@
+(use-package beancount-indent
+  :defer t
+  :straight nil
+  :commands (beancount-indent-mode)
+  :load-path "lisp")
+
 (use-package beancount
+
   :straight t
   :defer t
   :config
@@ -19,4 +26,5 @@
     (flycheck-mode)
     (add-hook 'before-save-hook #'delete-trailing-whitespace nil t))
   :hook
-  ((beancount-mode . cp/beancount-mode-setup)))
+  ((beancount-mode . cp/beancount-mode-setup)
+   (beancount-mode . beancount-indent-mode)))
