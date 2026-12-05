@@ -5,9 +5,10 @@
   :load-path "lisp")
 
 (use-package beancount
-
   :straight t
   :defer t
+  :custom
+  (beancount-number-alignment-column 75)
   :config
   (with-eval-after-load 'flycheck
     ;; 2026-11-11 cperl: Inlined from:
