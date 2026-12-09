@@ -88,7 +88,43 @@ As in `org-indent-mode', a heading's own stars count towards its indentation."
                 (forward-line 1)
                 (when (= (point) bol)   ; last line without a newline
                   (goto-char (point-max))
-                  (setq end (point)))))))))))
+                  (setq end (point))))))
+          (beancount-indent--fix-overlay-prefixes beg end))))))
+
+(defun beancount-indent--fix-overlay-prefixes (beg end)
+  "Add our prefix to overlays between BEG and END that have a prefix of their own.
+An overlay's `line-prefix' or `wrap-prefix' replaces the text's, even when it's
+nil.  Flycheck puts its error indicator in an overlay's `line-prefix', which
+would draw the line unindented, so such an overlay gets its own value followed
+by ours.  Its own values are saved in `beancount-indent--orig', to redo this
+when the level changes and to undo it when the mode is turned off."
+  (save-restriction
+    (widen)
+    (dolist (ov (overlays-in beg end))
+      (let ((orig (overlay-get ov 'beancount-indent--orig)))
+        (unless orig
+          (let ((props (overlay-properties ov)))
+            (dolist (prop '(line-prefix wrap-prefix))
+              (when (plist-member props prop)
+                (push (cons prop (plist-get props prop)) orig)))
+            (when orig
+              (overlay-put ov 'beancount-indent--orig orig))))
+        (when orig
+          (let ((start (overlay-start ov)))
+            (dolist (entry orig)
+              (let ((value (cdr entry))
+                    (ours (and beancount-indent-mode
+                               (get-text-property start (car entry)))))
+                (overlay-put ov (car entry)
+                             (if (and ours (or (null value) (stringp value)))
+                                 (concat value ours)
+                               value)))))
+          (unless beancount-indent-mode
+            (overlay-put ov 'beancount-indent--orig nil)))))))
+
+(defun beancount-indent--after-syntax-check ()
+  "Fix the overlays flycheck just made; see `beancount-indent--fix-overlay-prefixes'."
+  (beancount-indent--fix-overlay-prefixes (point-min) (point-max)))
 
 (defun beancount-indent--after-change (beg end _len)
   "Redo the prefixes from BEG to the next heading after END.
@@ -101,10 +137,9 @@ prefixes are drawn straight away."
       (save-match-data
         (goto-char end)
         (end-of-line)
-        (let ((stop
-               (if (re-search-forward (concat "^\\(?:" outline-regexp "\\)") nil t)
-                   (match-beginning 0)
-                 (point-max))))
+        (let ((stop (if (re-search-forward (concat "^\\(?:" outline-regexp "\\)") nil t)
+                        (match-beginning 0)
+                      (point-max))))
           (beancount-indent--apply beg (max stop (min (point-max) (1+ end)))))))))
 
 (defun beancount-indent--set-hidden-star-color ()
@@ -123,6 +158,7 @@ prefixes are drawn straight away."
           (user-error "No outline headings set up in this buffer"))
         (beancount-indent--apply (point-min) (point-max))
         (add-hook 'after-change-functions #'beancount-indent--after-change nil t)
+        (add-hook 'flycheck-after-syntax-check-hook #'beancount-indent--after-syntax-check nil t)
         (when beancount-indent-hide-leading-stars
           (beancount-indent--set-hidden-star-color)
           ;; Append, so the heading's own keyword fontifies the line first:
@@ -130,13 +166,14 @@ prefixes are drawn straight away."
           (font-lock-add-keywords nil beancount-indent--star-keywords 'append)
           (font-lock-flush)))
     (remove-hook 'after-change-functions #'beancount-indent--after-change t)
+    (remove-hook 'flycheck-after-syntax-check-hook #'beancount-indent--after-syntax-check t)
     (font-lock-remove-keywords nil beancount-indent--star-keywords)
     (font-lock-flush)
     (save-restriction
       (widen)
       (with-silent-modifications
-        (remove-text-properties (point-min)
-                                (point-max)
-                                '(line-prefix nil wrap-prefix nil))))))
+        (remove-text-properties (point-min) (point-max) '(line-prefix nil wrap-prefix nil)))
+      ;; The mode is off by now, so this gives overlays back their own prefixes.
+      (beancount-indent--fix-overlay-prefixes (point-min) (point-max)))))
 
 (provide 'beancount-indent)
