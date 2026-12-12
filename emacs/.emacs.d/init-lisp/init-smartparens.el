@@ -52,6 +52,10 @@ respectively."
       (sp-local-pair "*" "*" :wrap "C-c s *")
       (sp-local-pair "~" "~" :wrap "C-c s ~")
       (sp-local-pair "_" "_" :wrap "C-c s _")))
+  (with-eval-after-load 'rustic
+    (sp-with-modes '(rustic-mode)
+      (sp-local-pair "<" ">" :wrap "C-c s <")))
+  (sp-pair "'" nil :unless '(sp-point-after-word-p))
   :hook
-  ((lisp-data-mode . cp/smartparens-mode-setup)
+  ((prog-mode . cp/smartparens-mode-setup)
    (org-mode . cp/smartparens-mode-setup)))
