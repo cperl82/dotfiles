@@ -976,8 +976,12 @@ I'm starting to play around with this in [[id:ff173306-b2d8-4a86-987c-6269216b97
         (sp-local-pair "*" "*" :wrap "C-c s *")
         (sp-local-pair "~" "~" :wrap "C-c s ~")
         (sp-local-pair "_" "_" :wrap "C-c s _")))
+    (with-eval-after-load 'rustic
+      (sp-with-modes '(rustic-mode)
+        (sp-local-pair "<" ">" :wrap "C-c s <")))
+    (sp-pair "'" nil :unless '(sp-point-after-word-p))
     :hook
-    ((lisp-data-mode . cp/smartparens-mode-setup)
+    ((prog-mode . cp/smartparens-mode-setup)
      (org-mode . cp/smartparens-mode-setup)))
 #+end_src
 
